@@ -1,0 +1,96 @@
+[
+  {
+    "disclaimer": "Clinical decision-support and triage aid ONLY \u2014 never an autonomous medical diagnosis.",
+    "nodule_id": "NOD-00090",
+    "patient_id": "LIDC-SYN-0037",
+    "true_label": 1,
+    "malignancy_rating": 4.17,
+    "prob_malignant": 0.9536575651168824,
+    "mc_std": 0.014375584911354527,
+    "predictive_entropy": 0.27065185394885366,
+    "epistemic_mi": 0.00339468239642271,
+    "triage_flag": "High Confidence",
+    "uncertainty_rationale": "Consistent malignant consensus across stochastic passes (prob=0.95, entropy=0.27, std=0.01).",
+    "visual_gate_weight": 0.5127027034759521,
+    "top_5_shap_features": [
+      {
+        "feature": "original_shape2D_Perimeter",
+        "scaled_value": 1.6640175580978394,
+        "shap_value": 0.09302844205217235,
+        "abs_shap": 0.09302844205217235
+      },
+      {
+        "feature": "original_glcm_MaximumProbability",
+        "scaled_value": -0.7946151494979858,
+        "shap_value": 0.07068499668208077,
+        "abs_shap": 0.07068499668208077
+      },
+      {
+        "feature": "original_glszm_SizeZoneNonUniformity",
+        "scaled_value": 1.3528717756271362,
+        "shap_value": 0.04510629657504024,
+        "abs_shap": 0.04510629657504024
+      },
+      {
+        "feature": "original_ngtdm_Coarseness",
+        "scaled_value": -0.4413100779056549,
+        "shap_value": 0.0348909094702599,
+        "abs_shap": 0.0348909094702599
+      },
+      {
+        "feature": "original_glcm_JointEntropy",
+        "scaled_value": 0.85861736536026,
+        "shap_value": 0.032784738197058745,
+        "abs_shap": 0.032784738197058745
+      }
+    ],
+    "gat_summary": "Target Nodule: NOD-00090 | Self-Attention Weight: 0.153\nFusion Gate Balance: Visual=51.3% | Radiomics=48.7%\nTop Attended Cohort Neighbors:\n  - NOD-00119 (Malignant, rating=4.78, P(mal)=0.95): GAT attn=0.158 (prior edge=0.809)\n  - NOD-00088 (Benign, rating=3.12, P(mal)=0.95): GAT attn=0.150 (prior edge=0.861)\n  - NOD-00120 (Malignant, rating=4.05, P(mal)=0.71): GAT attn=0.148 (prior edge=0.779)\n  - NOD-00089 (Malignant, rating=4.42, P(mal)=0.95): GAT attn=0.137 (prior edge=0.959)\n  - NOD-00104 (Malignant, rating=4.87, P(mal)=0.94): GAT attn=0.135 (prior edge=0.935)"
+  },
+  {
+    "disclaimer": "Clinical decision-support and triage aid ONLY \u2014 never an autonomous medical diagnosis.",
+    "nodule_id": "NOD-00130",
+    "patient_id": "LIDC-SYN-0055",
+    "true_label": 0,
+    "malignancy_rating": 2.58,
+    "prob_malignant": 0.4169339871406555,
+    "mc_std": 0.04950939862934075,
+    "predictive_entropy": 0.9799983091118086,
+    "epistemic_mi": 0.0073497260374751905,
+    "triage_flag": "Review Recommended \u2014 High Uncertainty",
+    "uncertainty_rationale": "Flagged due to near decision boundary (prob=0.42, entropy=0.98 >= 0.45).",
+    "visual_gate_weight": 0.49690112471580505,
+    "top_5_shap_features": [
+      {
+        "feature": "original_glcm_MaximumProbability",
+        "scaled_value": 1.740006446838379,
+        "shap_value": -0.09639674273978341,
+        "abs_shap": 0.09639674273978341
+      },
+      {
+        "feature": "original_gldm_LargeDependenceLowGrayLevelEmphasis",
+        "scaled_value": 3.437469720840454,
+        "shap_value": 0.07726841448383978,
+        "abs_shap": 0.07726841448383978
+      },
+      {
+        "feature": "original_glrlm_GrayLevelNonUniformity",
+        "scaled_value": 1.8127610683441162,
+        "shap_value": 0.05454703658742796,
+        "abs_shap": 0.05454703658742796
+      },
+      {
+        "feature": "original_glrlm_RunVariance",
+        "scaled_value": 2.549642324447632,
+        "shap_value": -0.05412581600224829,
+        "abs_shap": 0.05412581600224829
+      },
+      {
+        "feature": "original_firstorder_Minimum",
+        "scaled_value": -2.327615976333618,
+        "shap_value": 0.04377540032559918,
+        "abs_shap": 0.04377540032559918
+      }
+    ],
+    "gat_summary": "Target Nodule: NOD-00130 | Self-Attention Weight: 0.203\nFusion Gate Balance: Visual=49.7% | Radiomics=50.3%\nTop Attended Cohort Neighbors:\n  - NOD-00200 (Benign, rating=1.58, P(mal)=0.33): GAT attn=0.193 (prior edge=0.831)\n  - NOD-00161 (Malignant, rating=2.74, P(mal)=0.37): GAT attn=0.136 (prior edge=0.915)\n  - NOD-00049 (Benign, rating=2.60, P(mal)=0.33): GAT attn=0.124 (prior edge=0.881)\n  - NOD-00087 (Benign, rating=1.43, P(mal)=0.33): GAT attn=0.124 (prior edge=0.910)\n  - NOD-00160 (Benign, rating=1.18, P(mal)=0.29): GAT attn=0.124 (prior edge=0.922)"
+  }
+]

@@ -1,0 +1,33 @@
+dataset:
+  name: "LIDC-IDRI"
+  mode: "synthetic"                # Switch to "lidc" once raw DICOM/NIfTI + metadata CSV are placed in data/raw
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  radiomics_dir: "data/radiomics"
+  metadata_csv: "data/raw/nodule_metadata.csv"
+
+preprocessing:
+  hu_min: -1000.0                  # Standard lung window lower bound (air)
+  hu_max: 400.0                    # Standard lung window upper bound (bone/soft tissue)
+  target_spacing: [1.0, 1.0, 1.0]  # Isotropic 1mm^3 resampling (z, y, x)
+  patch_size: [64, 64]             # 2D / 2.5D spatial patch size (H, W)
+  num_slices: 3                    # 1 = 2D axial, 3 = 2.5D (axial, coronal, sagittal or z-1, z, z+1)
+  normalize_range: [0.0, 1.0]
+
+splits:
+  seed: 42
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+  patient_id_col: "patient_id"
+  label_col: "label"               # 0 = benign, 1 = malignant
+  rating_col: "malignancy_rating"  # Continuous 1.0 - 5.0 LIDC consensus score
+  borderline_low: 2.5
+  borderline_high: 3.5
+
+synthetic:
+  num_patients: 80
+  nodules_per_patient_min: 1
+  nodules_per_patient_max: 4
+  malignant_ratio: 0.42
+  borderline_ratio: 0.20           # Ensures meaningful malignancy ~ 3 cohort for stress testing

@@ -1,0 +1,63 @@
+{
+  "overall": {
+    "count": 28,
+    "roc_auc": 0.861111111111111,
+    "accuracy": 0.8214285714285714,
+    "sensitivity": 0.8,
+    "specificity": 0.8333333333333334,
+    "f1": 0.7619047619047619,
+    "ece": 0.17397083461816817,
+    "mean_entropy": 0.6546579839740004
+  },
+  "high_confidence": {
+    "count": 10,
+    "roc_auc": 0.92,
+    "accuracy": 0.9,
+    "sensitivity": 0.8,
+    "specificity": 1.0,
+    "f1": 0.8888888888888888,
+    "ece": 0.08564005084335799,
+    "mean_entropy": 0.3550163147471822
+  },
+  "high_uncertainty": {
+    "count": 18,
+    "roc_auc": 0.8461538461538461,
+    "accuracy": 0.7777777777777778,
+    "sensitivity": 0.8,
+    "specificity": 0.7692307692307693,
+    "f1": 0.6666666666666666,
+    "ece": 0.22304349227084053,
+    "mean_entropy": 0.8211255779888996
+  },
+  "uncertain_fraction": 0.6428571428571429,
+  "clear_only": {
+    "count": 21,
+    "roc_auc": 1.0,
+    "accuracy": 0.9523809523809523,
+    "sensitivity": 1.0,
+    "specificity": 0.9285714285714286,
+    "f1": 0.9333333333333333,
+    "ece": 0.17510478925846867,
+    "mean_entropy": 0.5890646805534713
+  },
+  "borderline": {
+    "count": 7,
+    "roc_auc": 0.16666666666666666,
+    "accuracy": 0.42857142857142855,
+    "sensitivity": 0.3333333333333333,
+    "specificity": 0.5,
+    "f1": 0.3333333333333333,
+    "ece": 0.30612840290580473,
+    "mean_entropy": 0.851437894235589
+  },
+  "subsolid_mimics": {
+    "count": 7,
+    "roc_auc": 1.0,
+    "accuracy": 1.0,
+    "sensitivity": 1.0,
+    "specificity": 1.0,
+    "f1": 1.0,
+    "ece": 0.3647807942969458,
+    "mean_entropy": 0.9073545898999769
+  }
+}

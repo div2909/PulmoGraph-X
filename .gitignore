@@ -1,0 +1,18 @@
+# Virtual environment
+.venv/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Raw CT scan data
+data/raw/*
+!data/raw/.gitkeep
+
+# Model checkpoints
+outputs/checkpoints/*.pt
+
+# OS-generated files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,26 @@
+extraction:
+  use_pyradiomics: true
+  fallback_on_error: true          # Automatically falls back to pure-NumPy/SciPy descriptors if PyRadiomics is unavailable
+  binWidth: 25
+  resampledPixelSpacing: null      # Handled upstream in ct_loader.py
+  interpolator: "sitkBSpline"
+  force2D: true
+  feature_classes:
+    - "shape2D"
+    - "firstorder"
+    - "glcm"
+    - "glrlm"
+    - "glszm"
+    - "gldm"
+    - "ngtdm"
+
+selection:
+  # All transformations are strictly fit on the training split ONLY
+  variance_threshold: 1.0e-5
+  correlation_threshold: 0.92      # Drop highly collinear features (|r| > 0.92)
+  method: "lasso_mrmr"             # Options: "lasso", "mrmr", "lasso_mrmr"
+  max_features: 24
+  lasso_cv: 5
+  lasso_max_iter: 5000
+  scaler: "robust"                 # Options: "standard", "robust"
+  random_state: 42
