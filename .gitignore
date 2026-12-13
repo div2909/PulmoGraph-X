@@ -25,3 +25,7 @@ outputs/checkpoints_vgg16/
 backup_140scans/
 data/*_backup/
 outputs_*_backup/
+
+# Intermediate build markers
+data/processed/metadata_partial.csv
+data/processed/medotter_done_cases.txt
