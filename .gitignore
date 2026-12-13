@@ -19,3 +19,9 @@ outputs/checkpoints/*.pt
 Thumbs.db
 .vscode/
 .idea/
+
+# Secondary VGG16 checkpoints & local backups
+outputs/checkpoints_vgg16/
+backup_140scans/
+data/*_backup/
+outputs_*_backup/
