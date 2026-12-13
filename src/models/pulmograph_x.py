@@ -56,11 +56,11 @@ def coral_ordinal_loss(cum_logits: torch.Tensor, ordinal_targets: torch.Tensor) 
 class PulmoGraphX(nn.Module):
     """
     Unified PulmoGraph-X architecture supporting 5 controlled ablation modes:
-      - 'radiomics_only': Tabular radiomics MLP classifier
-      - 'cnn_only':       Regularized ResNet-18 patch classifier
-      - 'cnn_radiomics':  ResNet-18 + PyRadiomics Gated Residual Fusion (no graph)
-      - 'cnn_gat':        ResNet-18 + Visual-kNN GATv2 (no radiomics)
-      - 'hybrid_gat':     Complete PulmoGraph-X (Gated Fusion + Multi-Relational Disagreement-Aware Inductive GATv2)
+    - 'radiomics_only': Tabular radiomics MLP classifier
+    - 'cnn_only':       Regularized ResNet-18 patch classifier
+    - 'cnn_radiomics':  ResNet-18 + PyRadiomics Gated Residual Fusion (no graph)
+    - 'cnn_gat':        ResNet-18 + Visual-kNN GATv2 (no radiomics)
+    - 'hybrid_gat':     Complete PulmoGraph-X (Gated Fusion + Multi-Relational Disagreement-Aware Inductive GATv2)
     Includes both primary binary malignancy logits and auxiliary monotonic 1-5 ordinal predictions.
     """
 
@@ -77,6 +77,7 @@ class PulmoGraphX(nn.Module):
             raise ValueError(f"Invalid mode '{self.mode}'. Expected one of {self.VALID_MODES}.")
 
         self.radiomics_dim = int(radiomics_dim)
+        self.modality_dropout = float(m_cfg.get("modality_dropout", 0.15))
         dropout = float(m_cfg.get("dropout", 0.30))
         cnn_embed_dim = int(m_cfg.get("cnn_embed_dim", 128))
         rad_hidden_dim = int(m_cfg.get("radiomics_hidden_dim", 64))
@@ -278,6 +279,18 @@ class PulmoGraphX(nn.Module):
         ]
         return torch.cat(chunks, dim=0)
 
+    def _apply_modality_dropout(
+        self, cnn_emb: torch.Tensor, radiomics: torch.Tensor
+    ) -> Tuple[torch.Tensor, torch.Tensor]:
+        """Mutually exclusive modality dropout during training to encourage adaptive gating."""
+        if (not self.training) or self.modality_dropout <= 0.0:
+            return cnn_emb, radiomics
+        p = min(self.modality_dropout, 0.45)
+        u = torch.rand(cnn_emb.size(0), 1, device=cnn_emb.device)
+        rad_keep = (u >= p).to(radiomics.dtype)
+        vis_keep = ((u < p) | (u >= 2.0 * p)).to(cnn_emb.dtype)
+        return cnn_emb * vis_keep, radiomics * rad_keep
+
     def get_gradcam_target_layer(self) -> nn.Module:
         if self.cnn_encoder is None:
             raise RuntimeError(f"Grad-CAM is not available in mode='{self.mode}' (no CNN encoder).")
@@ -326,7 +339,8 @@ class PulmoGraphX(nn.Module):
             if patches is None or radiomics is None:
                 raise ValueError("Both patches and radiomics are required for mode='cnn_radiomics'.")
             cnn_emb = self._encode_cnn(patches)
-            fused_x, gate = self.fusion(cnn_emb, radiomics)
+            cnn_in, rad_in = self._apply_modality_dropout(cnn_emb, radiomics)
+            fused_x, gate = self.fusion(cnn_in, rad_in)
             ord_cum, ord_probs, exp_rating = self.ordinal_head(fused_x)
             out: Dict[str, Any] = {
                 "logits": self.head(fused_x),
@@ -348,7 +362,8 @@ class PulmoGraphX(nn.Module):
         if self.mode == "hybrid_gat":
             if radiomics is None:
                 raise ValueError("radiomics tensor is required for mode='hybrid_gat'.")
-            node_x, gate = self.fusion(cnn_emb, radiomics)
+            cnn_in, rad_in = self._apply_modality_dropout(cnn_emb, radiomics)
+            node_x, gate = self.fusion(cnn_in, rad_in)
             edge_primary = radiomics
             edge_aux = cnn_emb.detach()
         else:
