@@ -1,0 +1,9 @@
+                     Model                                     Purpose  Val_Thresh  Accuracy  Precision  Recall / Sensitivity  Specificity  F1-score  ROC-AUC  PR-AUC  Brier    ECE CM (TN/FP/FN/TP)  McNemar_p
+             Random Forest                          Radiomics baseline      0.6700    0.8515     0.9024                0.7708       0.9245    0.8315   0.9458  0.9193 0.0901 0.0833       49/4/11/37     0.7539
+                       SVM                     Traditional ML baseline      0.3950    0.8614     0.7931                0.9583       0.7736    0.8679   0.9501  0.9322 0.0886 0.1203       41/12/2/46     0.5811
+                   XGBoost                  Boosted radiomics baseline      0.4050    0.8317     0.8039                0.8542       0.8113    0.8283   0.9206  0.8901 0.1148 0.0729       43/10/7/41     1.0000
+                 3D ResNet                      Deep-learning baseline      0.6850    0.7624     0.8000                0.6667       0.8491    0.7273   0.8695  0.8475 0.1467 0.0857       45/8/16/32     0.2478
+        3D CNN + Radiomics                     Feature fusion baseline      0.6350    0.8911     0.8627                0.9167       0.8679    0.8889   0.9351  0.9213 0.1354 0.1685        46/7/4/44     0.1094
+                       GAT                     Graph-learning baseline      0.3250    0.8416     0.7667                0.9583       0.7358    0.8519   0.9247  0.8991 0.1092 0.0830       39/14/2/46     1.0000
+RGGA-Net-inspired baseline  Closely related graph/radiomics comparison      0.4800    0.8812     0.8214                0.9583       0.8113    0.8846   0.9469  0.9372 0.1146 0.1392       43/10/2/46     0.2668
+     Proposed PulmoGraph-X Complete proposed framework (inductive GAT)      0.4350    0.8317     0.8298                0.8125       0.8491    0.8211   0.9025  0.8889 0.1288 0.0824        45/8/9/39     1.0000

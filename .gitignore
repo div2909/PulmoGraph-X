@@ -1,18 +1,21 @@
-# Virtual environment
-.venv/
-
-# Python cache files
+﻿.venv/
+venv/
 __pycache__/
 *.py[cod]
+.ipynb_checkpoints/
 .pytest_cache/
 
-# Raw CT scan data
-data/raw/*
-!data/raw/.gitkeep
+data/raw/
+hf_cache_tmp/
+*.nii
+*.nii.gz
+*.dcm
 
-# Model checkpoints
+outputs/metrics/cv5_resume_state.joblib
 outputs/checkpoints/*.pt
+!outputs/checkpoints/pulmograph_x_hybrid_gat.pt
 
-# OS-generated files
 .DS_Store
 Thumbs.db
+.vscode/
+.idea/

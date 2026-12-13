@@ -44,11 +44,14 @@ def create_patient_grouped_splits(
         raise ValueError("train_ratio + val_ratio + test_ratio must equal 1.0")
 
     patient_summary = df.groupby(patient_col)[label_col].max().reset_index()
-    patients = patient_summary[patient_col].values
-    strat_labels = patient_summary[label_col].values
+
+    # Convert explicitly to pure NumPy arrays so PyArrow-backed pandas string dtypes
+    # never break scikit-learn's train_test_split array indexing
+    patients = np.asarray(patient_summary[patient_col].tolist(), dtype=object)
+    strat_labels = np.asarray(patient_summary[label_col].to_numpy(), dtype=np.int64)
 
     # Check if stratification is feasible (at least 2 samples per class)
-    stratify_first = strat_labels if np.min(np.bincount(strat_labels.astype(int))) >= 2 else None
+    stratify_first = strat_labels if np.min(np.bincount(strat_labels)) >= 2 else None
     train_patients, temp_patients, _, temp_labels = train_test_split(
         patients,
         strat_labels,
@@ -58,7 +61,7 @@ def create_patient_grouped_splits(
     )
 
     val_fraction_of_temp = val_ratio / (val_ratio + test_ratio)
-    stratify_second = temp_labels if np.min(np.bincount(temp_labels.astype(int))) >= 2 else None
+    stratify_second = temp_labels if np.min(np.bincount(temp_labels)) >= 2 else None
     val_patients, test_patients = train_test_split(
         temp_patients,
         test_size=(1.0 - val_fraction_of_temp),
@@ -66,9 +69,9 @@ def create_patient_grouped_splits(
         stratify=stratify_second,
     )
 
-    train_df = df[df[patient_col].isin(train_patients)].copy().reset_index(drop=True)
-    val_df = df[df[patient_col].isin(val_patients)].copy().reset_index(drop=True)
-    test_df = df[df[patient_col].isin(test_patients)].copy().reset_index(drop=True)
+    train_df = df[df[patient_col].isin(set(train_patients))].copy().reset_index(drop=True)
+    val_df = df[df[patient_col].isin(set(val_patients))].copy().reset_index(drop=True)
+    test_df = df[df[patient_col].isin(set(test_patients))].copy().reset_index(drop=True)
 
     train_df["split"] = "train"
     val_df["split"] = "val"

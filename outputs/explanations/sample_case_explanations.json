@@ -1,96 +1,96 @@
 [
   {
     "disclaimer": "Clinical decision-support and triage aid ONLY \u2014 never an autonomous medical diagnosis.",
-    "nodule_id": "NOD-00090",
-    "patient_id": "LIDC-SYN-0037",
+    "nodule_id": "LIDC-00014",
+    "patient_id": "LIDC-IDRI-0082",
     "true_label": 1,
-    "malignancy_rating": 4.17,
-    "prob_malignant": 0.9536575651168824,
-    "mc_std": 0.014375584911354527,
-    "predictive_entropy": 0.27065185394885366,
-    "epistemic_mi": 0.00339468239642271,
+    "malignancy_rating": 4.67,
+    "prob_malignant": 0.8970582962036133,
+    "mc_std": 0.03857816393557271,
+    "predictive_entropy": 0.47825181114506843,
+    "epistemic_mi": 0.011434690658318036,
     "triage_flag": "High Confidence",
-    "uncertainty_rationale": "Consistent malignant consensus across stochastic passes (prob=0.95, entropy=0.27, std=0.01).",
-    "visual_gate_weight": 0.5127027034759521,
+    "uncertainty_rationale": "Consistent malignant consensus across stochastic passes (prob=0.90, entropy=0.48, std=0.04).",
+    "visual_gate_weight": 0.5004235506057739,
     "top_5_shap_features": [
       {
-        "feature": "original_shape2D_Perimeter",
-        "scaled_value": 1.6640175580978394,
-        "shap_value": 0.09302844205217235,
-        "abs_shap": 0.09302844205217235
+        "feature": "original_glrlm_GrayLevelNonUniformity",
+        "scaled_value": 6.579646587371826,
+        "shap_value": 0.09235347415320934,
+        "abs_shap": 0.09235347415320934
       },
       {
-        "feature": "original_glcm_MaximumProbability",
-        "scaled_value": -0.7946151494979858,
-        "shap_value": 0.07068499668208077,
-        "abs_shap": 0.07068499668208077
+        "feature": "original_glszm_GrayLevelNonUniformity",
+        "scaled_value": 7.053352355957031,
+        "shap_value": 0.05271472416911971,
+        "abs_shap": 0.05271472416911971
       },
       {
-        "feature": "original_glszm_SizeZoneNonUniformity",
-        "scaled_value": 1.3528717756271362,
-        "shap_value": 0.04510629657504024,
-        "abs_shap": 0.04510629657504024
+        "feature": "original_gldm_DependenceNonUniformity",
+        "scaled_value": 4.835407257080078,
+        "shap_value": 0.04254905696964515,
+        "abs_shap": 0.04254905696964515
       },
       {
-        "feature": "original_ngtdm_Coarseness",
-        "scaled_value": -0.4413100779056549,
-        "shap_value": 0.0348909094702599,
-        "abs_shap": 0.0348909094702599
+        "feature": "original_glrlm_LongRunLowGrayLevelEmphasis",
+        "scaled_value": -0.8462446928024292,
+        "shap_value": 0.03270575158677248,
+        "abs_shap": 0.03270575158677248
       },
       {
-        "feature": "original_glcm_JointEntropy",
-        "scaled_value": 0.85861736536026,
-        "shap_value": 0.032784738197058745,
-        "abs_shap": 0.032784738197058745
+        "feature": "original_firstorder_Energy",
+        "scaled_value": 1.1073803901672363,
+        "shap_value": 0.02681936064690877,
+        "abs_shap": 0.02681936064690877
       }
     ],
-    "gat_summary": "Target Nodule: NOD-00090 | Self-Attention Weight: 0.153\nFusion Gate Balance: Visual=51.3% | Radiomics=48.7%\nTop Attended Cohort Neighbors:\n  - NOD-00119 (Malignant, rating=4.78, P(mal)=0.95): GAT attn=0.158 (prior edge=0.809)\n  - NOD-00088 (Benign, rating=3.12, P(mal)=0.95): GAT attn=0.150 (prior edge=0.861)\n  - NOD-00120 (Malignant, rating=4.05, P(mal)=0.71): GAT attn=0.148 (prior edge=0.779)\n  - NOD-00089 (Malignant, rating=4.42, P(mal)=0.95): GAT attn=0.137 (prior edge=0.959)\n  - NOD-00104 (Malignant, rating=4.87, P(mal)=0.94): GAT attn=0.135 (prior edge=0.935)"
+    "gat_summary": "Target Nodule: LIDC-00014 | Self-Attention Weight: 0.203\nFusion Gate Balance: Visual=50.0% | Radiomics=50.0%\nTop Attended Cohort Neighbors:\n  - LIDC-00051 (Malignant, rating=3.75, P(mal)=0.77): GAT attn=0.214 (prior edge=0.822)\n  - LIDC-00031 (Malignant, rating=3.25, P(mal)=0.86): GAT attn=0.197 (prior edge=0.933)\n  - LIDC-00005 (Malignant, rating=5.00, P(mal)=0.72): GAT attn=0.196 (prior edge=0.811)\n  - LIDC-00050 (Malignant, rating=4.00, P(mal)=0.73): GAT attn=0.189 (prior edge=0.840)"
   },
   {
     "disclaimer": "Clinical decision-support and triage aid ONLY \u2014 never an autonomous medical diagnosis.",
-    "nodule_id": "NOD-00130",
-    "patient_id": "LIDC-SYN-0055",
-    "true_label": 0,
-    "malignancy_rating": 2.58,
-    "prob_malignant": 0.4169339871406555,
-    "mc_std": 0.04950939862934075,
-    "predictive_entropy": 0.9799983091118086,
-    "epistemic_mi": 0.0073497260374751905,
+    "nodule_id": "LIDC-00073",
+    "patient_id": "LIDC-IDRI-0481",
+    "true_label": 1,
+    "malignancy_rating": 3.33,
+    "prob_malignant": 0.5015308463573456,
+    "mc_std": 0.11331990899342881,
+    "predictive_entropy": 0.9999932381049889,
+    "epistemic_mi": 0.03807593671151299,
     "triage_flag": "Review Recommended \u2014 High Uncertainty",
-    "uncertainty_rationale": "Flagged due to near decision boundary (prob=0.42, entropy=0.98 >= 0.45).",
-    "visual_gate_weight": 0.49690112471580505,
+    "uncertainty_rationale": "Flagged due to near decision boundary (prob=0.50, entropy=1.00 >= 0.75).",
+    "visual_gate_weight": 0.5054494142532349,
     "top_5_shap_features": [
       {
-        "feature": "original_glcm_MaximumProbability",
-        "scaled_value": 1.740006446838379,
-        "shap_value": -0.09639674273978341,
-        "abs_shap": 0.09639674273978341
+        "feature": "original_glcm_SumEntropy",
+        "scaled_value": 0.2528674900531769,
+        "shap_value": 0.03433434383108248,
+        "abs_shap": 0.03433434383108248
       },
       {
-        "feature": "original_gldm_LargeDependenceLowGrayLevelEmphasis",
-        "scaled_value": 3.437469720840454,
-        "shap_value": 0.07726841448383978,
-        "abs_shap": 0.07726841448383978
+        "feature": "original_shape2D_Elongation",
+        "scaled_value": 0.8045448660850525,
+        "shap_value": 0.02552940678584523,
+        "abs_shap": 0.02552940678584523
       },
       {
-        "feature": "original_glrlm_GrayLevelNonUniformity",
-        "scaled_value": 1.8127610683441162,
-        "shap_value": 0.05454703658742796,
-        "abs_shap": 0.05454703658742796
+        "feature": "original_glrlm_LongRunLowGrayLevelEmphasis",
+        "scaled_value": -0.23033079504966736,
+        "shap_value": 0.02092807094901717,
+        "abs_shap": 0.02092807094901717
       },
       {
-        "feature": "original_glrlm_RunVariance",
-        "scaled_value": 2.549642324447632,
-        "shap_value": -0.05412581600224829,
-        "abs_shap": 0.05412581600224829
+        "feature": "original_glcm_JointEnergy",
+        "scaled_value": -0.24767640233039856,
+        "shap_value": 0.019079225663314603,
+        "abs_shap": 0.019079225663314603
       },
       {
-        "feature": "original_firstorder_Minimum",
-        "scaled_value": -2.327615976333618,
-        "shap_value": 0.04377540032559918,
-        "abs_shap": 0.04377540032559918
+        "feature": "original_ngtdm_Busyness",
+        "scaled_value": -0.324301153421402,
+        "shap_value": 0.013572068132446682,
+        "abs_shap": 0.013572068132446682
       }
     ],
-    "gat_summary": "Target Nodule: NOD-00130 | Self-Attention Weight: 0.203\nFusion Gate Balance: Visual=49.7% | Radiomics=50.3%\nTop Attended Cohort Neighbors:\n  - NOD-00200 (Benign, rating=1.58, P(mal)=0.33): GAT attn=0.193 (prior edge=0.831)\n  - NOD-00161 (Malignant, rating=2.74, P(mal)=0.37): GAT attn=0.136 (prior edge=0.915)\n  - NOD-00049 (Benign, rating=2.60, P(mal)=0.33): GAT attn=0.124 (prior edge=0.881)\n  - NOD-00087 (Benign, rating=1.43, P(mal)=0.33): GAT attn=0.124 (prior edge=0.910)\n  - NOD-00160 (Benign, rating=1.18, P(mal)=0.29): GAT attn=0.124 (prior edge=0.922)"
+    "gat_summary": "Target Nodule: LIDC-00073 | Self-Attention Weight: 0.157\nFusion Gate Balance: Visual=50.5% | Radiomics=49.5%\nTop Attended Cohort Neighbors:\n  - LIDC-00071 (Benign, rating=2.75, P(mal)=0.45): GAT attn=0.228 (prior edge=0.819)\n  - LIDC-00113 (Benign, rating=2.25, P(mal)=0.41): GAT attn=0.219 (prior edge=0.735)\n  - LIDC-00179 (Benign, rating=2.50, P(mal)=0.35): GAT attn=0.206 (prior edge=0.776)\n  - LIDC-00039 (Malignant, rating=3.50, P(mal)=0.58): GAT attn=0.190 (prior edge=0.769)"
   }
 ]

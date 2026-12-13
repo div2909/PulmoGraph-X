@@ -1,6 +1,7 @@
 from typing import Any, Dict, List, Optional
 import numpy as np
 import torch
+from sklearn.metrics import roc_auc_score
 
 from src.utils.metrics import compute_predictive_entropy
 
@@ -9,14 +10,12 @@ def summarize_uncertainty_from_samples(
     prob_samples: np.ndarray,
     entropy_threshold: float = 0.45,
     std_threshold: float = 0.12,
+    decision_threshold: float = 0.50,
 ) -> Dict[str, Any]:
     """
     Summarize predictive uncertainty from T stochastic/ensemble forward passes.
     Args:
-        prob_samples: array of shape (T, N) with malignant probabilities in [0, 1].
-    Returns:
-        Dictionary of per-nodule mean prob, MC std, total entropy, mutual information,
-        triage flags, and human-readable clinical doubt rationales.
+        prob_samples: array of shape (T, N) with calibrated malignant probabilities in [0, 1].
     """
     samples = np.clip(np.asarray(prob_samples, dtype=np.float64), 1e-7, 1.0 - 1e-7)
     if samples.ndim == 1:
@@ -25,14 +24,9 @@ def summarize_uncertainty_from_samples(
     mean_probs = samples.mean(axis=0)
     std_probs = samples.std(axis=0)
 
-    # Total predictive uncertainty: H(E[p]) normalized to [0, 1]
     total_entropy = compute_predictive_entropy(mean_probs, normalize=True)
-
-    # Expected aleatoric entropy: E[H(p)] normalized to [0, 1]
     per_pass_entropy = compute_predictive_entropy(samples, normalize=True)
     aleatoric_entropy = per_pass_entropy.mean(axis=0)
-
-    # Epistemic uncertainty (Mutual Information / BALD): H(E[p]) - E[H(p)]
     epistemic_mi = np.maximum(0.0, total_entropy - aleatoric_entropy)
 
     flags: List[str] = []
@@ -52,7 +46,7 @@ def summarize_uncertainty_from_samples(
             reasons.append("Flagged due to " + " and ".join(parts) + ".")
         else:
             flags.append("High Confidence")
-            direction = "malignant" if p >= 0.5 else "benign"
+            direction = "malignant" if p >= decision_threshold else "benign"
             reasons.append(
                 f"Consistent {direction} consensus across stochastic passes "
                 f"(prob={p:.2f}, entropy={ent:.2f}, std={sd:.2f})."
@@ -72,24 +66,27 @@ def summarize_uncertainty_from_samples(
 @torch.no_grad()
 def estimate_mc_dropout_uncertainty(
     model: torch.nn.Module,
-    patches: torch.Tensor,
-    radiomics: torch.Tensor,
+    patches: Optional[torch.Tensor],
+    radiomics: Optional[torch.Tensor],
     coords: Optional[torch.Tensor],
     device: torch.device,
     mc_passes: int = 25,
     entropy_threshold: float = 0.45,
     std_threshold: float = 0.12,
+    temperature: float = 1.0,
+    decision_threshold: float = 0.50,
 ) -> Dict[str, Any]:
-    """Run T Monte Carlo Dropout passes through PulmoGraphX and return triage summary."""
-    patches_d = patches.to(device)
-    rad_d = radiomics.to(device)
+    """Run T temperature-scaled Monte Carlo Dropout passes through PulmoGraphX."""
+    patches_d = patches.to(device) if patches is not None else None
+    rad_d = radiomics.to(device) if radiomics is not None else None
     coords_d = coords.to(device) if coords is not None else None
+    temp = max(float(temperature), 1e-4)
 
     model.enable_mc_dropout()
     samples = []
     for _ in range(max(1, int(mc_passes))):
         out = model(patches_d, rad_d, coords_d, return_details=False)
-        probs = torch.softmax(out["logits"], dim=-1)[:, 1].cpu().numpy()
+        probs = torch.softmax(out["logits"] / temp, dim=-1)[:, 1].cpu().numpy()
         samples.append(probs)
     model.eval()
 
@@ -97,4 +94,49 @@ def estimate_mc_dropout_uncertainty(
         prob_samples=np.stack(samples, axis=0),
         entropy_threshold=entropy_threshold,
         std_threshold=std_threshold,
+        decision_threshold=decision_threshold,
     )
+
+
+def compute_risk_coverage_curve(
+    y_true: np.ndarray,
+    probs: np.ndarray,
+    uncertainty_scores: np.ndarray,
+    threshold: float = 0.50,
+    coverages: Optional[List[float]] = None,
+) -> Dict[str, Any]:
+    """
+    Evaluate selective triage: sort cases from lowest to highest uncertainty and compute
+    retained accuracy/error-rate at each coverage level + error-detection AUROC.
+    """
+    y_true = np.asarray(y_true, dtype=np.int64)
+    probs = np.asarray(probs, dtype=np.float64)
+    unc = np.asarray(uncertainty_scores, dtype=np.float64)
+    preds = (probs >= threshold).astype(np.int64)
+    errors = (preds != y_true).astype(np.int64)
+
+    if len(y_true) == 0:
+        return {"error_detection_auroc": float("nan"), "curve": []}
+
+    err_auroc = float(roc_auc_score(errors, unc)) if len(np.unique(errors)) == 2 else float("nan")
+    order = np.argsort(unc)  # most confident first
+    cov_grid = coverages or [1.0, 0.90, 0.80, 0.70, 0.60, 0.50]
+
+    curve = []
+    n = len(y_true)
+    for cov in cov_grid:
+        k = max(1, int(round(cov * n)))
+        keep = order[:k]
+        acc = float(np.mean(preds[keep] == y_true[keep]))
+        curve.append(
+            {
+                "coverage": round(k / n, 3),
+                "retained_count": k,
+                "deferred_count": n - k,
+                "retained_accuracy": acc,
+                "selective_risk": 1.0 - acc,
+                "max_retained_uncertainty": float(unc[keep[-1]]),
+            }
+        )
+
+    return {"error_detection_auroc": err_auroc, "curve": curve}

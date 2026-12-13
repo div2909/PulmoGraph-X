@@ -1,0 +1,2 @@
+mode,best_epoch,test_roc_auc,test_accuracy,test_sensitivity,test_specificity,test_f1,test_ece,mean_entropy,uncertain_frac,high_conf_acc,borderline_acc
+hybrid_gat,1,0.861111111111111,0.8571428571428571,0.6,1.0,0.75,0.1766247320920229,0.7552751702607658,0.35714285714285715,0.8333333333333334,0.5714285714285714

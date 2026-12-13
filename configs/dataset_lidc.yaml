@@ -1,6 +1,6 @@
 dataset:
   name: "LIDC-IDRI"
-  mode: "synthetic"                # Switch to "lidc" once raw DICOM/NIfTI + metadata CSV are placed in data/raw
+  mode: "lidc"                # Switch to "lidc" once raw DICOM/NIfTI + metadata CSV are placed in data/raw
   raw_dir: "data/raw"
   processed_dir: "data/processed"
   radiomics_dir: "data/radiomics"

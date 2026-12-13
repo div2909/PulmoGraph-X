@@ -1,0 +1,45 @@
+experiment:
+  seed: 42
+  device: "auto"                   # "auto", "cuda", or "cpu"
+  checkpoint_dir: "outputs/checkpoints_vgg16"
+  metrics_dir: "outputs/metrics_vgg16"
+  explanations_dir: "outputs/explanations"
+
+model:
+  mode: "hybrid_gat"               # Ablation switches: "radiomics_only", "cnn_only", "hybrid_gat"
+  cnn_backbone: "vgg16"            # timm / torchvision backbone
+  cnn_pretrained: true             # Set true when internet weights are available
+  in_channels: 3                   # Matches dataset_lidc.yaml num_slices
+  cnn_embed_dim: 128
+  radiomics_hidden_dim: 64
+  fusion_dim: 128
+  fusion_type: "gated_residual"    # Preserves tabular radiomics alongside deep features
+  dropout: 0.30
+
+graph:
+  k_neighbors: 6                   # Top-k neighbors per nodule node
+  radiomics_weight: 0.65           # Alpha: weight on radiomics cosine/RBF similarity
+  spatial_weight: 0.35             # (1 - Alpha): weight on deep/spatial proximity
+  rbf_gamma: 0.1
+  add_self_loops: true
+
+gat:
+  layer_type: "gatv2"              # "gat" or "gatv2"
+  hidden_dim: 64
+  num_heads: 4
+  num_layers: 2
+  dropout: 0.30
+  attention_dropout: 0.20
+
+training:
+  epochs: 60
+  lr: 5.0e-4
+  weight_decay: 1.0e-4
+  early_stopping_patience: 12
+  loss_type: "focal"               # "focal" or "weighted_ce"
+  focal_gamma: 2.0
+  focal_alpha: 0.60                # Upweights malignant class if imbalanced
+
+uncertainty:
+  mc_dropout_passes: 25
+  entropy_threshold: 0.75          # Flags P(mal) in [0.22, 0.78] as high uncertainty
