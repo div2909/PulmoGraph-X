@@ -1,4 +1,4 @@
-# PulmoGraph-X: Explainable Multimodal Pulmonary Nodule Triage
+# PulmoGraph-X: A Radiomics-Guided Hybrid Graph Attention and Deep Learning Framework for Explainable Pulmonary Nodule Malignancy Prediction
 
 [![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://YOUR-APP-URL.streamlit.app)
 [![CI](https://github.com/div2909/PulmoGraph-X/actions/workflows/ci.yml/badge.svg)](https://github.com/div2909/PulmoGraph-X/actions/workflows/ci.yml)
